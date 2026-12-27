@@ -1,14 +1,15 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, DateTime, Float, Integer, ForeignKey
+from sqlalchemy import Column, String, DateTime, Float, Integer, ForeignKey, Uuid
 from app.database import Base
+
 
 class FinancialMetric(Base):
     __tablename__ = "financial_metrics"
 
-    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    company_id = Column(String(36), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
-    document_id = Column(String(36), ForeignKey("financial_documents.id", ondelete="SET NULL"), nullable=True, index=True)
+    id = Column(Uuid(as_uuid=False), primary_key=True, default=lambda: str(uuid.uuid4()))
+    company_id = Column(Uuid(as_uuid=False), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    document_id = Column(Uuid(as_uuid=False), ForeignKey("financial_documents.id", ondelete="SET NULL"), nullable=True, index=True)
     metric_name = Column(String(100), nullable=False, index=True)  # revenue, operating_profit, net_profit, eps, etc.
     metric_display_name = Column(String(150), nullable=False)
     metric_value = Column(Float, nullable=False)
