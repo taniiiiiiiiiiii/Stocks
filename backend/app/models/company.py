@@ -1,12 +1,13 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, DateTime, Boolean, Text
+from sqlalchemy import Column, String, DateTime, Boolean, Text, Uuid
 from app.database import Base
+
 
 class Company(Base):
     __tablename__ = "companies"
 
-    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    id = Column(Uuid(as_uuid=False), primary_key=True, default=lambda: str(uuid.uuid4()))
     name = Column(String(255), nullable=False, index=True)
     ticker = Column(String(50), nullable=False, unique=True, index=True)  # Canonical e.g. RELIANCE.NS, AAPL
     display_symbol = Column(String(50), nullable=False)
